@@ -22,8 +22,11 @@ import java.util.List;
 import org.jkiss.dbeaver.DBException;
 import org.jkiss.dbeaver.ext.postgresql.model.PostgreDependency;
 import org.jkiss.dbeaver.ext.postgresql.model.PostgreSchema;
+import org.jkiss.dbeaver.ext.postgresql.model.PostgreTableColumn;
 import org.jkiss.dbeaver.ext.postgresql.model.PostgreTableRegular;
+import org.jkiss.dbeaver.ext.postgresql.model.impls.redshift.RedshiftTableColumn;
 import org.jkiss.dbeaver.model.exec.DBCException;
+import org.jkiss.dbeaver.model.exec.jdbc.JDBCResultSet;
 import org.jkiss.dbeaver.model.runtime.DBRProgressMonitor;
 
 public class GaussDBTableRegular extends PostgreTableRegular {
@@ -44,6 +47,11 @@ public class GaussDBTableRegular extends PostgreTableRegular {
     @Override
     public List<PostgreDependency> getDependencies(DBRProgressMonitor monitor) throws DBCException {
         return GaussDBDependency.readDependencies(monitor, this, true);
+    }
+
+    @Override
+    public GaussDBTableColumn createTableColumn(DBRProgressMonitor monitor, PostgreSchema schema, JDBCResultSet dbResult) throws DBException {
+        return new GaussDBTableColumn(monitor, this, dbResult);
     }
 
 }

@@ -67,6 +67,7 @@ public class GaussDBDataTypeCache extends PostgreDataTypeCache {
         dbStat.setLong(1, owner.getObjectId());
         return dbStat;
     }
+
     static String getBaseTypeNameClause(PostgreDataSource dataSource,String databaseCompatibleMode) {
         if ("M".equals(databaseCompatibleMode)) {
                 return "t.typname as base_type_name";

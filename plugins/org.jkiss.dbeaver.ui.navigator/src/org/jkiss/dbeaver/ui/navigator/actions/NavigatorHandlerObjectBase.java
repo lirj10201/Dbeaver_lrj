@@ -94,7 +94,8 @@ public abstract class NavigatorHandlerObjectBase extends AbstractHandler {
         DBSObject objectToSeek = null;
         if (parentObject instanceof DBSObject) {
             final DBEStructEditor parentStructEditor = DBWorkbench.getPlatform().getEditorsRegistry().getObjectManager(parentObject.getClass(), DBEStructEditor.class);
-            if (parentStructEditor != null && RuntimeUtils.isTypeSupported(childType, parentStructEditor.getChildTypes())) {
+            if (parentStructEditor != null && RuntimeUtils.isTypeSupported(childType, parentStructEditor.getChildTypes()))
+            {
                 objectToSeek = (DBSObject) parentObject;
             } else if (editorNode != null) {
                 objectToSeek = editorNode.getObject();
